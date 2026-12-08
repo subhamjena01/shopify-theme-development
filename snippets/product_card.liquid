@@ -2,9 +2,9 @@
   {{ product.featured_image | image_url: width: 400, height: 500| image_tag: alt: product.title, style: 'object-fit: contain;' }}
   <h3>{{ product.title | truncate:40 }}</h3>
   <p>
-    {{ product.price }}
+    {{ product.price | money}}
     {% if product.compare_at_price > product.price %}
-      <s>{{ product.compare_at_price }}</s>
+      <s>{{ product.compare_at_price | money }}</s>
 
     {% endif %}
   </p>
