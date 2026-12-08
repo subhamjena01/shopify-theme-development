@@ -3,7 +3,7 @@
   <h2>{{ section.settings.heading }}</h2>
 {%- endif -%}
 
-<div style="display: grid; grid-template-columns: repeat(4,1fr); gap:20px;">
+<div class:"page-width" style="display: grid; grid-template-columns: repeat(4,1fr); gap:20px;">
   {%- for item in featured.products limit: section.settings.count -%}
     {% render 'product_card', product: item %}
   {% else %}
