@@ -1,7 +1,15 @@
+{% assign featured = section.settings['featured-collection'] %}
 {%- if section.settings.heading != blank -%}
   <h2>{{ section.settings.heading }}</h2>
 {%- endif -%}
 
+<div style="display: grid; grid-template-column: repeat(4,1fr); gap:20px;">
+  {%- for item in featured limit: section.settings.count -%}
+    {% render 'product-card', product: item %}
+  {% else %}
+    <p>Please choose a collection</p>
+  {%- endfor -%}
+</div>
 {% schema %}
 {
   "name": "featured image",
