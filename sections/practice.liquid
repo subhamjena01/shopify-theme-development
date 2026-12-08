@@ -1,10 +1,11 @@
-<h2>
-  {{ section.settings.heading }}
-</h2>
+{%- if section.settings.heading != blank -%}
+  <h2>{{ section.settings.heading }}</h2>
+{%- endif -%}
+
 {% schema %}
 {
   "name": "featured image",
-  "settings":[
+  "settings": [
     {
       "type": "text",
       "id": "heading",
@@ -22,10 +23,10 @@
       "label": "Number of product",
       "min": 2,
       "max": 12,
-      "step":1,
-      "default":3
+      "step": 1,
+      "default": 3
     }
   ],
-  "presets": [{"name": "Practice Featured Collection"}]
+  "presets": [{ "name": "Practice Featured Collection" }]
 }
 {% endschema %}
