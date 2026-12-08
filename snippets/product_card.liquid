@@ -1,4 +1,4 @@
 <a href="{{ product.url }}">
   {{ product.featured_image | image_url: width: 400, height: 500| image_tag: alt: product.title, style: 'object-fit: contain;' }}
-  <h3></a>{{ product.title | truncate:40 }}</h3>
+  <h3>{{ product.title | truncate:40 }}</h3>
 </a>
