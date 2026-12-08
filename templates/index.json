@@ -201,7 +201,7 @@
       "name": "Practice Featured Collection",
       "settings": {
         "heading": "Featured collections",
-        "featured-collection": "automated-collection",
+        "featured_collection": "automated-collection",
         "count": 4
       }
     }
