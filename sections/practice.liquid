@@ -5,7 +5,7 @@
 
 <div style="display: grid; grid-template-column: repeat(4,1fr); gap:20px;">
   {%- for item in featured limit: section.settings.count -%}
-    {% render 'product-card', product: item %}
+    {% render 'product_card', product: item %}
   {% else %}
     <p>Please choose a collection</p>
   {%- endfor -%}
