@@ -6,6 +6,8 @@
 {% paginate collection.products by 4 %}
   {% for product in collection.products %}
     {% render 'product_card', product: product %}
+  {% else %}
+    <p>No Product in the collection</p>
   {% endfor %}
 {% endpaginate %}
 
