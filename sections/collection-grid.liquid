@@ -16,9 +16,11 @@
     {% endfor %}
   </div>
 
+  <div class="page-width">
   {% if paginate.pages > 1 %}
     {{ paginate | default_pagination }}
   {% endif %}
+</div>
 {% endpaginate %}
 
 {% schema %}
