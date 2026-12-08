@@ -7,7 +7,7 @@
       <s>{{ product.compare_at_price | money }}</s>
       {% assign saving = product.compare_at_price | minus: product.price %}
       {% assign percent = saving | times: 100.0 | divided_by: product.compare_at_price %}
-      <span>save {{ percent }}%</span>
+      <span>save {{ percent | round}}%</span>
     {% endif %}
   </p>
   {% unless product.available %}
