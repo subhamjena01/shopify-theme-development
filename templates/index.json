@@ -195,6 +195,15 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "practice_diAH73": {
+      "type": "practice",
+      "name": "Practice Featured Collection",
+      "settings": {
+        "heading": "Featured collections",
+        "featured-collection": "automated-collection",
+        "count": 3
+      }
     }
   },
   "order": [
@@ -203,6 +212,7 @@
     "1788515042ed9cefd7",
     "featured_collection",
     "f1552b18-6017-4231-810d-74e61da22c37",
-    "38cdf60f-e431-43b5-aac3-7e6215447d67"
+    "38cdf60f-e431-43b5-aac3-7e6215447d67",
+    "practice_diAH73"
   ]
 }
