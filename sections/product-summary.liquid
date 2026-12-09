@@ -19,6 +19,9 @@
     <ul>
     {% for variants in product.variants %}
       <li>{{ variants.title }} - {{ variants.price | money }}</li>
+      {% if variants.available == false %}
+        (Soldout)
+      {% endif %}
     {% endfor %}
     </ul>
   {% endunless %}
