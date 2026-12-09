@@ -18,7 +18,7 @@
   {% unless product.has_only_default_variant %}
     <ul>
     {% for variants in product.variants %}
-      <li>{{ variants.title }}</li>
+      <li>{{ variants.title }} - {{ variants.price | money }}</li>
     {% endfor %}
     </ul>
   {% endunless %}
