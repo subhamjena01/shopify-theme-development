@@ -1,61 +1,55 @@
-<h1>{{ product.title }}</h1>
-<p>{{ product.vendor }}</p>
-<p>
-  Price:{{ product.price | money }}
-  {% if product.compare_at_price > product.price %}
-    {% assign saving = product.compare_at_price | minus: product.price %}
-    {% assign percent = saving | times: 100.0 | divided_by: product.compare_at_price %}
-    <s>{{ product.compare_at_price | money }}</s>
-    <span>saving: {{ percent | round }}%</span>
-  {% endif %}
-</p>
-{% if product.available != blank %}
-  <p>In stock</p>
-{% else %}
-  <p>Soldout</p>
-{% endif %}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
 
-{% unless product.has_only_default_variant %}
-  <ul>
-    {% for variant in product.variants %}
-      <li>
-        <a href="{{ variant.url }}">
-          {{ variant.title }}
-          {% unless variant.available %}
-            (Sold out)
-          {% endunless -%}
-          {% assign current_variant = product.selected_or_first_available_variant %}
-{% if current_variant.inventory_management == 'shopify'
-  and current_variant.inventory_quantity > 0
-  and current_variant.inventory_quantity < section.settings.low_stock
-%}
-  <p>Only {{ current_variant.inventory_quantity }} left</p>
-{% endif %}
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
-{% endunless %}
+<div class="product-details page-width" style="padding:40px 0;">
 
+  <h1>{{ product.title }}</h1>
+  <p>By {{ product.vendor }}</p>
+
+  <p>
+    {{ product.price | money }}
+    {%- if product.compare_at_price > product.price -%}
+      {%- assign saving = product.compare_at_price | minus: product.price -%}
+      {%- assign percent = saving | times: 100.0 | divided_by: product.compare_at_price | round -%}
+      <s>{{ product.compare_at_price | money }}</s>
+      <span>Save {{ percent }}%</span>
+    {%- endif -%}
+  </p>
+
+  {%- if product.available -%}
+    <p>In stock</p>
+  {%- else -%}
+    <p>Sold out</p>
+  {%- endif -%}
+
+  {%- if current_variant.inventory_management == 'shopify'
+      and current_variant.inventory_quantity > 0
+      and current_variant.inventory_quantity < section.settings.low_stock -%}
+    <p>Only {{ current_variant.inventory_quantity }} left!</p>
+  {%- endif -%}
+
+  {%- unless product.has_only_default_variant -%}
+    <ul>
+      {%- for variant in product.variants -%}
+        <li>
+          {{ variant.title }} – {{ variant.price | money }}
+          {%- unless variant.available %} (Sold out){% endunless -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endunless -%}
+
+  {%- if product.metafields.custom.warranty != blank -%}
+    <p>Warranty: {{ product.metafields.custom.warranty.value }}</p>
+  {%- endif -%}
+
+</div>
 
 {% schema %}
 {
   "name": "Product details",
   "settings": [
-    {
-      "type": "range",
-      "id": "low_stock",
-      "min": 2,
-      "max": 20,
-      "default": 5,
-      "step": 1,
-      "label": "Low stock below"
-    }
+    { "type": "range", "id": "low_stock", "label": "Low stock below", "min": 1, "max": 20, "step": 1, "default": 5 }
   ],
-  "presets": [
-    {
-      "name": "Product details"
-    }
-  ]
+  "presets": [{ "name": "Product details" }]
 }
 {% endschema %}
