@@ -9,6 +9,13 @@
  */
 {
   "sections": {
+    "product_details_PjcUtD": {
+      "type": "product-details",
+      "name": "Product details",
+      "settings": {
+        "low_stock": 5
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -103,10 +110,15 @@
       "type": "practice",
       "disabled": true,
       "name": "Product Details",
-      "settings": {}
+      "settings": {
+        "heading": "Featured collection",
+        "featured_collection": "",
+        "count": 3
+      }
     }
   },
   "order": [
+    "product_details_PjcUtD",
     "main",
     "related-products",
     "practice_pBB8aK"

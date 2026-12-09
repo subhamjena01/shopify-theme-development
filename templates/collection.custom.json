@@ -34,16 +34,10 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
-    },
-    "collection_grid_dkjgTW": {
-      "type": "collection-grid",
-      "name": "Practice Collection grid",
-      "settings": {}
     }
   },
   "order": [
     "banner",
-    "product-grid",
-    "collection_grid_dkjgTW"
+    "product-grid"
   ]
 }
