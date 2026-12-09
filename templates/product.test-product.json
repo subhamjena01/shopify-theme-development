@@ -12,7 +12,9 @@
     "product_summary_FHkAXd": {
       "type": "product-summary",
       "name": "Product Summary",
-      "settings": {}
+      "settings": {
+        "heading": "hello"
+      }
     },
     "main": {
       "type": "main-product",
