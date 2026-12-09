@@ -37,6 +37,10 @@
 %}
   <p>Only {{ current_variant.inventory_quantity }} left</p>
 {% endif %}
+
+{% if product.metafields.test_data.snowboard_length != blank %}
+  <p>warranty: {{ product.metafields.test_data.snowboard_length }}</p>
+{% endif %}
 {% schema %}
 {
   "name": "Product details",
