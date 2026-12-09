@@ -1,30 +1,51 @@
 <h1>{{ product.title }}</h1>
 <p>{{ product.vendor }}</p>
 <p>
-    Price:{{ product.price | money }}
-    {% if product.compare_at_price > product.price %}
-      {% assign saving = product.compare_at_price | minus: product.price %}
-      {% assign percent = saving | times: 100.0 | divided_by: product.compare_at_price %}
-      <s>{{ product.compare_at_price }}</s>
-      <span>saving: {{ percent }}%</span>
-    {% endif %}
+  Price:{{ product.price | money }}
+  {% if product.compare_at_price > product.price %}
+    {% assign saving = product.compare_at_price | minus: product.price %}
+    {% assign percent = saving | times: 100.0 | divided_by: product.compare_at_price %}
+    <s>{{ product.compare_at_price }}</s>
+    <span>saving: {{ percent }}%</span>
+  {% endif %}
 </p>
-{% schema %}{
-"name": "Product details",
-"settings":[
-    {
-    "type": "range",
-    "id": "low_stock",
-    "min": 2,
-    "max": 20,
-    "default": 5,
-    "step": 1,
-    "label": "Low stock below"
-    }
-],
-"presets": [{
-    "name": "Product details"
-}]
+{% if product.available != blank %}
+  <p>In stock</p>
+{% else %}
+  <p>Soldout</p>
+{% endif %}
 
+{% unless product.has_only_default_variant %}
+  <ul>
+    {% for variant in product.variants %}
+      <li>
+        {{ variant.title }}
+        {% unless variant.available %}
+          (Sold out)
+        {% endunless %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endunless %}
+
+{% schema %}
+{
+  "name": "Product details",
+  "settings": [
+    {
+      "type": "range",
+      "id": "low_stock",
+      "min": 2,
+      "max": 20,
+      "default": 5,
+      "step": 1,
+      "label": "Low stock below"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product details"
+    }
+  ]
 }
 {% endschema %}
