@@ -1,3 +1,14 @@
+<h1>{{ product.title }}</h1>
+<p>{{ product.vendor }}</p>
+<p>
+    Price:{{ product.price | money }}
+    {% if product.compare_at_price > product.price %}
+      {% assign saving = product.compare_at_price | minus: product.price %}
+      {% assign percent = saving | times: 100.0 | divided_by: product.compare_at_price %}
+      <s>{{ product.compare_at_price }}</s>
+      <span>saving: {{ percent }}%</span>
+    {% endif %}
+</p>
 {% schema %}{
 "name": "Product details",
 "settings":[
