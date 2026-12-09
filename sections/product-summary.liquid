@@ -1,6 +1,13 @@
 <div class="page-width">
   <h1>{{ product.title }}</h1>
   <p>{{ product.price | money }}</p>
+
+  {% if product.compare_at_price > product.price %}
+    {% assign saving = product.compare_at_price | minus: product.price %}
+    {% assign percent = saving | times: 100.0 | divided_by: product.compare_at_price %}
+    <span><s>{{ product.compare_at_price }}</s></span>
+    <span>save {{ saving }}%</span>
+  {% endif %}
 </div>
 {% schema %}
 {
