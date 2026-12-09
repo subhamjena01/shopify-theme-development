@@ -19,21 +19,25 @@
   <ul>
     {% for variant in product.variants %}
       <li>
-        <a href="{{ variant.url }}">{{ variant.title }}
-        {% unless variant.available %}
-          (Sold out)
-        {% endunless %}</a>
+        <a href="{{ variant.url }}">
+          {{ variant.title }}
+          {% unless variant.available %}
+            (Sold out)
+          {% endunless -%}
+          {% assign current_variant = product.selected_or_first_available_variant %}
+{% if current_variant.inventory_management == 'shopify'
+  and current_variant.inventory_quantity > 0
+  and current_variant.inventory_quantity < section.settings.low_stock
+%}
+  <p>Only {{ current_variant.inventory_quantity }} left</p>
+{% endif %}
+        </a>
       </li>
     {% endfor %}
   </ul>
 {% endunless %}
 
-{% assign current_variant = product.selected_or_first_available_variant %}
-    {% if current_variant.inventory_management == 'shopify'
-    and current_variant.inventory_quantity > 0 
-and current_variant.inventory_quantity < section.settings.low_stock %}
-      <p>Only {{ current_variant.inventory_quantity }} left</p>
-    {% endif %}
+
 {% schema %}
 {
   "name": "Product details",
