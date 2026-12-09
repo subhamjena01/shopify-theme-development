@@ -9,13 +9,6 @@
  */
 {
   "sections": {
-    "product_details_PjcUtD": {
-      "type": "product-details",
-      "name": "Product details",
-      "settings": {
-        "low_stock": 5
-      }
-    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -118,7 +111,6 @@
     }
   },
   "order": [
-    "product_details_PjcUtD",
     "main",
     "related-products",
     "practice_pBB8aK"
