@@ -13,15 +13,15 @@
   {% if product.available %}
     In stock
   {% else %}
-    Sold Out
+    Sold out
   {% endif %}
   {% unless product.has_only_default_variant %}
     <ul>
-      {% for variants in product.variants %}
+      {% for variant in product.variants %}
         <li>
-          {{ variants.title }} - {{ variants.price | money }}
-          {% if variants.available == false %}
-            <span>(Soldout)</span>
+          {{ variant.title }} - {{ variant.price | money }}
+          {% if variant.available == false %}
+            <span>(Sold out)</span>
           {% endif %}
         </li>
       {% endfor %}
