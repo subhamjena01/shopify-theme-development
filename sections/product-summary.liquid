@@ -18,10 +18,11 @@
   {% unless product.has_only_default_variant %}
     <ul>
     {% for variants in product.variants %}
-      <li>{{ variants.title }} - {{ variants.price | money }}</li>
+      <li>{{ variants.title }} - {{ variants.price | money }}
       {% if variants.available == false %}
-        (Soldout)
+        <span>(Soldout)</span>
       {% endif %}
+    </li>
     {% endfor %}
     </ul>
   {% endunless %}
