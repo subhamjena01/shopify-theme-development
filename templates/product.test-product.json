@@ -9,6 +9,11 @@
  */
 {
   "sections": {
+    "product_summary_FHkAXd": {
+      "type": "product-summary",
+      "name": "Product Summary",
+      "settings": {}
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -67,6 +72,7 @@
         "description",
         "share"
       ],
+      "disabled": true,
       "settings": {
         "enable_sticky_info": true,
         "media_size": "large",
@@ -111,6 +117,7 @@
     }
   },
   "order": [
+    "product_summary_FHkAXd",
     "main",
     "related-products",
     "practice_pBB8aK"
