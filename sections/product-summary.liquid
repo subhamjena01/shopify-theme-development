@@ -1,4 +1,8 @@
 <div class="page-width">
+  {% if section.settings.heading != blank %}
+    <h2>{{ section.settings.heading }}</h2>
+  {% endif %}
+
   <h2>{{ product.title }}</h2>
   <p>{{ product.price | money }}</p>
 
@@ -15,7 +19,8 @@
   {% else %}
     Sold out
   {% endif %}
-  {% unless product.has_only_default_variant %}
+
+  {% if section.settings.show_variants and product.has_only_default_variant == false %}
     <ul>
       {% for variant in product.variants %}
         <li>
@@ -26,12 +31,25 @@
         </li>
       {% endfor %}
     </ul>
-  {% endunless %}
+  {% endif %}
 </div>
 {% schema %}
 {
   "name": "Product summary",
-  "settings": [],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Add heading",
+      "default": "My Product"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_variants",
+      "label": "Show variants",
+      "default": true
+    }
+  ],
   "presets": [
     {
       "name": "Product Summary"
