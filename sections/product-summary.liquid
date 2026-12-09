@@ -10,7 +10,11 @@
     </span>
     <span> Save {{ percent | round }}%</span>
   {% endif %}
-
+  {% if product.available %}
+    In stock
+  {% else %}
+    Sold Out
+  {% endif %}
   {% unless product.has_only_default_variant %}
     <ul>
     {% for variants in product.variants %}
