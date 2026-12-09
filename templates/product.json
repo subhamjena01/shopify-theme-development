@@ -67,12 +67,13 @@
         "description",
         "share"
       ],
+      "disabled": true,
       "settings": {
         "enable_sticky_info": true,
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
-        "gallery_layout": "stacked",
+        "gallery_layout": "thumbnail",
         "media_position": "left",
         "image_zoom": "none",
         "mobile_thumbnails": "hide",
@@ -81,6 +82,11 @@
         "padding_top": 64,
         "padding_bottom": 0
       }
+    },
+    "product_summary_chApTT": {
+      "type": "product-summary",
+      "name": "Product Summary",
+      "settings": {}
     },
     "related-products": {
       "type": "related-products",
@@ -112,6 +118,7 @@
   },
   "order": [
     "main",
+    "product_summary_chApTT",
     "related-products",
     "practice_pBB8aK"
   ]
