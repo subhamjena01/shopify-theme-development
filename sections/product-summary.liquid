@@ -12,10 +12,11 @@
   {% endif %}
 
   {% unless product.has_only_default_variant %}
+    <ul>
     {% for variants in product.variants %}
-      {{ variants.title }}
+      <li>{{ variants.title }}</li>
     {% endfor %}
-    
+    </ul>
   {% endunless %}
     
 </div>
