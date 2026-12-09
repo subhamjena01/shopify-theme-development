@@ -20,7 +20,12 @@
     {% for variant in product.variants %}
       <li>
         <a href="{{ variant.url }}">
-          {{ variant.title }} - {{ variant.price | money }}
+          {{ variant.title }} - {{ variant.price | money }} {% if product.compare_at_price > product.price %}
+    {% assign saving = product.compare_at_price | minus: product.price %}
+    {% assign percent = saving | times: 100.0 | divided_by: product.compare_at_price %}
+    <s>{{ product.compare_at_price | money }}</s>
+    <span>saving: {{ percent | round }}%</span>
+  {% endif %}
           {% unless variant.available %}
             (Sold out)
           {% endunless -%}
@@ -28,7 +33,7 @@
   and variant.inventory_quantity > 0
   and variant.inventory_quantity < section.settings.low_stock
 %}
-  <p>Only {{ variant.inventory_quantity }} left</p>
+  Only {{ variant.inventory_quantity }} left
 {% endif %}
         </a>
       </li>
