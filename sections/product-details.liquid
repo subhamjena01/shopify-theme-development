@@ -19,7 +19,7 @@
   <ul>
     {% for variant in product.variants %}
       <li>
-        <a href="{{ product.url }}">{{ variant.title }}
+        <a href="{{ variant.url }}">{{ variant.title }}
         {% unless variant.available %}
           (Sold out)
         {% endunless %}</a>
