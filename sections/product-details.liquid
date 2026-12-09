@@ -20,29 +20,35 @@
     {% for variant in product.variants %}
       <li>
         <a href="{{ variant.url }}">
-          {{ variant.title }} - {{ variant.price | money }} {% if product.compare_at_price > product.price %}
-    {% assign saving = product.compare_at_price | minus: product.price %}
-    {% assign percent = saving | times: 100.0 | divided_by: product.compare_at_price %}
-    <s>{{ product.compare_at_price | money }}</s>
-    <span>saving: {{ percent | round }}%</span>
-  {% endif %}
+          {{ variant.title }} - {{ variant.price | money }}
+          {% if product.compare_at_price > product.price %}
+            {% assign saving = product.compare_at_price | minus: product.price %}
+            {% assign percent = saving | times: 100.0 | divided_by: product.compare_at_price %}
+            <s>{{ product.compare_at_price | money }}</s>
+            <span>saving: {{ percent | round }}%</span>
+          {% endif %}
           {% unless variant.available %}
             (Sold out)
           {% endunless -%}
           {% if variant.inventory_management == 'shopify'
-  and variant.inventory_quantity > 0
-  and variant.inventory_quantity < section.settings.low_stock
-%}
-  Only {{ variant.inventory_quantity }} left
-{% endif %}
+            and variant.inventory_quantity > 0
+            and variant.inventory_quantity < section.settings.low_stock
+          %}
+            Only {{ variant.inventory_quantity }} left
+          {% endif %}
         </a>
       </li>
     {% endfor %}
   </ul>
 {% endunless %}
 
-{% comment %} {% assign current_variant = product.selected_or_first_available_variant %} {% endcomment %}
-
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% if current_variant.inventory_management == 'shopify'
+  and current_variant.inventory_quantity > 0
+  and current_variant.inventory_quantity < section.settings.low_stock
+%}
+  Only {{ current_variant.inventory_quantity }} left
+{% endif %}
 
 {% if product.metafields.test_data.binding_mount != blank %}
   <p>warranty: {{ product.metafields.test_data.binding_mount }}</p>
