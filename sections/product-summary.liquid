@@ -1,13 +1,15 @@
 <div class="page-width">
-    <h1>{{ product.title }}</h1>
-    <p>{{ product.price | money }}</p>
+  <h1>{{ product.title }}</h1>
+  <p>{{ product.price | money }}</p>
 </div>
 {% schema %}
 {
-"name": "Product summary",
-"settings":[],
-"presets": [{
-    "name": "Product Summary"
-}]
+  "name": "Product summary",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Product Summary"
+    }
+  ]
 }
 {% endschema %}
