@@ -24,19 +24,16 @@
           (Sold out)
         {% endunless %}</a>
       </li>
-      <li>
-        {% assign current_variant = product.selected_or_first_available_variant %}
+    {% endfor %}
+  </ul>
+{% endunless %}
+
+{% assign current_variant = product.selected_or_first_available_variant %}
     {% if current_variant.inventory_management == 'shopify'
     and current_variant.inventory_quantity > 0 
 and current_variant.inventory_quantity < section.settings.low_stock %}
       <p>Only {{ current_variant.inventory_quantity }} left</p>
     {% endif %}
-      </li>
-    {% endfor %}
-  </ul>
-{% endunless %}
-
-
 {% schema %}
 {
   "name": "Product details",
