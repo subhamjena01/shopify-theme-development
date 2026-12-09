@@ -17,16 +17,16 @@
   {% endif %}
   {% unless product.has_only_default_variant %}
     <ul>
-    {% for variants in product.variants %}
-      <li>{{ variants.title }} - {{ variants.price | money }}
-      {% if variants.available == false %}
-        <span>(Soldout)</span>
-      {% endif %}
-    </li>
-    {% endfor %}
+      {% for variants in product.variants %}
+        <li>
+          {{ variants.title }} - {{ variants.price | money }}
+          {% if variants.available == false %}
+            <span>(Soldout)</span>
+          {% endif %}
+        </li>
+      {% endfor %}
     </ul>
   {% endunless %}
-    
 </div>
 {% schema %}
 {
