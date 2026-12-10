@@ -85,6 +85,7 @@
     },
     "product_summary_chApTT": {
       "type": "product-summary",
+      "disabled": true,
       "name": "Product Summary",
       "settings": {
         "heading": "My Product",
