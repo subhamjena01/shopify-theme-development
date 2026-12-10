@@ -11,9 +11,12 @@
   "sections": {
     "product_summary_FHkAXd": {
       "type": "product-summary",
+      "disabled": true,
       "name": "Product Summary",
       "settings": {
-        "heading": "hello"
+        "heading": "hello",
+        "show_variants": true,
+        "low_stock": 4
       }
     },
     "main": {
