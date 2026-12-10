@@ -1,9 +1,11 @@
+<div>
 <a href="{{ product.url }}">
   {% if product.featured_image %}
     {{ product.featured_image | image_url: width: 250, height: 350 | image_tag: alt: product.title, style: 'object-fit: contain; width:100%; background:#fff;' }}
   {% endif %}
-  {{  }}
+
 <h2>{{ product.title }}</h2>
+</a>
   <p>
     {{ product.price | money }}
     {% if product.compare_at_price > product.price %}
@@ -18,4 +20,5 @@
       {% endif %}
     {% endif %}
   </p>
-</a>
+
+</div>
