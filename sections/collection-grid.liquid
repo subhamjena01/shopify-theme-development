@@ -1,20 +1,36 @@
 <div class="page-width">
-{% if section.settings.collection_heading != blank %}
-  <h2>{{ section.settings.collection_heading }}</h2>
-{% endif %}
+  <h1>{{ collection.title }}</h1>
+
+  {% if collection.description != blank %}
+    <p>{{ collection.description }}</p>
+  {% endif %}
+  <p>{{ collection.products_count }} Products</p>
 </div>
 
+{% paginate collection.products by 4 %}
+  <div class="page-width" style="display: grid; grid-template-columns: repeat(4,1fr); gap:20px;">
+    {% for product in collection.products %}
+      {% render 'product_card', product: product %}
+    {% else %}
+      <p>No Product in the collection</p>
+    {% endfor %}
+  </div>
 
-{% schema %}{
-  "name": "Collection grid",
-  "settings":[
-  {
-    "type": "text",
-    "id": "collection_heading",
-    "label": "Heading",
-    "default": "Latest Collection"
-  }
-  ],
-  "presets": [{ "name": "Collection Grid" }]
+  <div class="page-width">
+  {% if paginate.pages > 1 %}
+    {{ paginate | default_pagination }}
+  {% endif %}
+</div>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Collection-grid",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Practice Collection grid"
+    }
+  ]
 }
 {% endschema %}
