@@ -30,7 +30,7 @@
         <li>
           {{ variant.title }} - {{ variant.price | money }}
         
-        {% if variant.available %}
+        {% if variant.available == false %}
           (Sold out)
         
       
