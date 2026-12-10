@@ -33,6 +33,9 @@
         {% unless variant.available %}
           (Sold out)
         {% endunless %}
+        {% if variant.inventory_quantity < section.settings.low_stock %}
+          <span>low stock</span>
+        {% endif %}
       </li>
       {% endfor %}
     </ul>
@@ -56,7 +59,16 @@
       "id": "show_variants",
       "label": "Show Variants",
       "default": true
-    }
+    },
+    {
+      "type": "range",
+      "id": "low_stock",
+      "label": "Low stock below",
+      "default": 4,
+      "min": 1,
+      "max": 20,
+      "step": 1
+    } 
   ],
   "presets": [{ "name": "Product Summary" }]
 }
