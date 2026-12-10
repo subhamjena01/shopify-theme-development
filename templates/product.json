@@ -86,7 +86,10 @@
     "product_summary_chApTT": {
       "type": "product-summary",
       "name": "Product Summary",
-      "settings": {}
+      "settings": {
+        "heading": "My Product",
+        "show_variants": false
+      }
     },
     "related-products": {
       "type": "related-products",
