@@ -1,4 +1,65 @@
 <div class="page-width">
+<h2>{{ collection.title }}</h2>
+{% if collection.description != blank %}
+  <p>{{ collection.description }}</p>
+{% endif %}
+
+{% paginate collection.products by 4 %}
+  <div style="display:grid; grid-template-columns: repeat(4, 1fr), gap:20px;">
+  {% for product in collection.products %}
+    {% render 'product_card' product:product %}
+    {% else %}
+      No products found in the collection
+  {% endfor %}
+</div>
+{% endpaginate %}
+</div>
+
+
+{% schema %}{
+  "name": "Collection grid",
+  "settings":[],
+  "presets": [{ "name": "Collection Grid" }]
+}
+{% endschema %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} <div class="page-width">
   <h1>{{ collection.title }}</h1>
 
   {% if collection.description != blank %}
@@ -33,4 +94,4 @@
     }
   ]
 }
-{% endschema %}
+{% endschema %} {% endcomment %}
