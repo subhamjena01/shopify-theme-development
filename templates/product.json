@@ -88,8 +88,8 @@
       "name": "Product Summary",
       "settings": {
         "heading": "My Product",
-        "show_variants": false,
-        "low_stock": 3
+        "show_variants": true,
+        "low_stock": 4
       }
     },
     "related-products": {

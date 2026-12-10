@@ -30,10 +30,11 @@
         <li>
           {{ variant.title }} - {{ variant.price | money }}
         
-        {% unless variant.available %}
+        {% if variant.available %}
           (Sold out)
-        {% endunless %}
-        {% if variant.inventory_quantity < section.settings.low_stock %}
+        
+      
+      {% elsif variant.inventory_management == 'shopify' and variant.inventory_quantity < section.settings.low_stock %}
           <span>low stock</span>
         {% endif %}
       </li>
