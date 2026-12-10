@@ -39,6 +39,7 @@
     },
     "collection_grid_HAqLQ4": {
       "type": "collection-grid",
+      "disabled": true,
       "name": "Practice Collection grid",
       "settings": {}
     }
