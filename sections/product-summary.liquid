@@ -18,6 +18,17 @@
       {% endif %}
     {% endif %}
   </p>
+
+  {% unless products. has_only_default_variant %}
+    <ul>
+      {% for variant in product.variants %}
+        <li>
+          {{ variant.title }}
+          {{ variant.price }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endunless %}
 </div>
 
 {% schema %}
