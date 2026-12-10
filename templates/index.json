@@ -198,6 +198,7 @@
     },
     "practice_diAH73": {
       "type": "practice",
+      "disabled": true,
       "name": "Practice Featured Collection",
       "settings": {
         "heading": "Featured collections",
