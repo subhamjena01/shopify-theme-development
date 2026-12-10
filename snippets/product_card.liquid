@@ -1,6 +1,6 @@
 <a href="{{ product.url }}">
   {% if product.featured_image %}
-    {{ product.featured_image | image_url: width: 300, height: 300 | image_tag: alt: product.title, style: 'object-fit: contain; width:100%;' }}
+    {{ product.featured_image | image_url: width: 250, height: 350 | image_tag: alt: product.title, style: 'object-fit: cover; width:100%;' }}
   {% endif %}
   {{  }}
 <h2>{{ product.title }}</h2>
