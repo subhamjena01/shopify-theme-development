@@ -2,23 +2,22 @@
   {% if product.featured_image %}
     {{ product.featured_image | image_url: width: 300 | image_tag: alt: product.title }}
   {% endif %}
-  
+
   <h2>{{ product.title }}</h2>
-  <p>{{ product.price | money }}
+  <p>
+    {{ product.price | money }}
     {% if product.compare_at_price > product.price %}
       {% assign saving = product.compare_at_price | minus: product.price %}
       {% assign percent = saving | times: 100.0 | divided_by: product.compare_at_price %}
-        <s>{{ product.compare_at_price | money }}</s>
-        <span>saved {{ percent | round}}%</span>
-        {% if product.available %}
-          In stock
-        {% else %}
-          Sold out
-        {% endif %}
+      <s>{{ product.compare_at_price | money }}</s>
+      <span>saved {{ percent | round }}%</span>
+      {% if product.available %}
+        (In stock)
+      {% else %}
+        (Sold out)
+      {% endif %}
+    {% endif %}
   </p>
-  {% endif %}
-
-
 </div>
 
 {% schema %}
