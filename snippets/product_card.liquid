@@ -4,7 +4,7 @@
   {% endif %}
   {{  }}
 <h2>{{ product.title }}</h2>
-</a>
+  <p>
     {{ product.price | money }}
     {% if product.compare_at_price > product.price %}
       {% assign saving = product.compare_at_price | minus: product.price %}
@@ -17,3 +17,5 @@
         (Sold out)
       {% endif %}
     {% endif %}
+  </p>
+</a>
