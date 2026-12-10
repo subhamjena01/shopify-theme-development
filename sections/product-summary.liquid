@@ -1,59 +1,9 @@
-<div class="page-width">
-  {% if section.settings.heading != blank %}
-    <h2>{{ section.settings.heading }}</h2>
-  {% endif %}
-
-  <h2>{{ product.title }}</h2>
-  <p>{{ product.price | money }}</p>
-
-  {% if product.compare_at_price > product.price %}
-    {% assign saving = product.compare_at_price | minus: product.price %}
-    {% assign percent = saving | times: 100.0 | divided_by: product.compare_at_price %}
-    <span>
-      <s>{{ product.compare_at_price | money }}</s>
-    </span>
-    <span> Save {{ percent | round }}%</span>
-  {% endif %}
-  {% if product.available %}
-    In stock
-  {% else %}
-    Sold out
-  {% endif %}
-
-  {% if section.settings.show_variants and product.has_only_default_variant == false %}
-    <ul>
-      {% for variant in product.variants %}
-        <li>
-          {{ variant.title }} - {{ variant.price | money }}
-          {% if variant.available == false %}
-            <span>(Sold out)</span>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-  {% endif %}
-</div>
+<h2>{{ product.title }}</h2>
+<p>{{ product.price | money }}</p>
 {% schema %}
 {
   "name": "Product summary",
-  "settings": [
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Add heading",
-      "default": "My Product"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_variants",
-      "label": "Show variants",
-      "default": true
-    }
-  ],
-  "presets": [
-    {
-      "name": "Product Summary"
-    }
-  ]
+  "settings": [],
+  "presets": [{ "name": "Product Summary" }]
 }
 {% endschema %}
