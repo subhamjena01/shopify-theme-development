@@ -1,4 +1,8 @@
 <a href="{{ product.url }}">
+  {% if product.featured_image %}
+    {{ product.featured_image | image_url: width: 300 | image_tag: alt: 'product.title'}}
+  {% endif %}
+  {{  }}
 <h2>{{ product.title }}</h2>
   <p>
     {{ product.price | money }}
