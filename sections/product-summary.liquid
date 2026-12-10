@@ -24,10 +24,11 @@
       {% for variant in product.variants %}
         <li>
           {{ variant.title }} - {{ variant.price | money }}
-        </li>
+        
         {% unless variant.available %}
           Sold out
         {% endunless %}
+      </li>
       {% endfor %}
     </ul>
   {% endunless %}
